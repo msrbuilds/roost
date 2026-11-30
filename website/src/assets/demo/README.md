@@ -15,8 +15,9 @@ elements are composited, and no controls or sample data are changed for an image
 Astro generates responsive WebP product previews. Original JPEGs remain
 available through full-size links. The product tour offers Light/Dark controls;
 the member guide pairs light screenshots with expandable dark-mode views.
-Admin images in ../admin remain captures from the separate local fictional
-installation on 2026-11-15; the public demo exposes no admin account.
+Admin images in ../admin were refreshed on 2026-11-30 from the separate local
+fictional installation, in both themes at 1440px wide; the public demo exposes
+no admin account. See that directory's README for details.
 
 When refreshing, wait for content and embedded previews to load, inspect the
 saved captures, and run the website build and browser suite. Keep credentials,

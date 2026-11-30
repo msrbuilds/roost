@@ -276,7 +276,13 @@ docker compose up --build -d
 
 After creating your owner account, open **Admin Panel** to manage the community.
 
-![Roost admin dashboard after installing a fictional sample community.](../website/src/assets/admin/dashboard.jpg)
+![Roost admin dashboard after installing a fictional sample community. (light mode)](../website/src/assets/admin/dashboard.jpg)
+
+<details class="screenshot-variant"><summary>View dark mode: dashboard</summary>
+
+![Roost admin dashboard after installing a fictional sample community. (dark mode)](../website/src/assets/admin/dashboard-dark.jpg)
+
+</details>
 
 Continue with [Using Roost](./using-roost.md) for member workflows and
 [Administration](./administration.md) for user management, moderation, branding,

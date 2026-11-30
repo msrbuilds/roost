@@ -62,7 +62,13 @@ An authorized administrator can open **Admin Panel > Backups**, select
 **Create Backup Now**, and wait for the success message. The history lists
 stored database dumps and offers authorized downloads.
 
-![Admin backup screen showing a successful backup of the fictional local database.](../website/src/assets/admin/backups.jpg)
+![Admin backup screen showing a successful backup of the fictional local database. (light mode)](../website/src/assets/admin/backups.jpg)
+
+<details class="screenshot-variant"><summary>View dark mode: backups</summary>
+
+![Admin backup screen showing a successful backup of the fictional local database. (dark mode)](../website/src/assets/admin/backups-dark.jpg)
+
+</details>
 
 This sample uses private storage on the local host. For production, configure
 the offsite destination described above and verify restoration. Also back up

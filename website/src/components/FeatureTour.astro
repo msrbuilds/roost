@@ -18,7 +18,9 @@ import activations from '../assets/admin/activations.jpg';
 interface Props { home?: boolean; }
 const { home = false } = Astro.props;
 const darkCaptures = import.meta.glob<ImageMetadata>('../assets/demo/*-dark.jpg', { eager: true, import: 'default' });
+const adminDarkCaptures = import.meta.glob<ImageMetadata>('../assets/admin/*-dark.jpg', { eager: true, import: 'default' });
 const darkNames: Record<string, string> = { feed: 'feed', classrooms: 'classrooms', lessons: 'lesson', messages: 'messages', calendar: 'calendar-desktop-week', members: 'members', showcase: 'showcase', roadmap: 'roadmap', leaderboard: 'leaderboard' };
+const adminDarkNames: Record<string, string> = { admin: 'dashboard', 'live-room': 'live-room', activations: 'activations' };
 const screens = [
   { id: 'feed', label: 'Community feed', image: feed, title: 'Keep the conversation close.', description: 'A shared feed with pinned posts, discussions, reactions, and people worth following.', alt: 'Roost demo home feed with a pinned welcome post, member posts, and contributor leaderboard.' },
   { id: 'classrooms', label: 'Classrooms', image: classrooms, title: 'Give learning a place to belong.', description: 'Browse classrooms, see who is inside, and bring related lessons and conversations together.', alt: 'Roost demo classroom directory with Design Studio, Build with Roost, and Learning Lab cards.' },
@@ -40,7 +42,7 @@ const screens = [
   <div class="tour-tabs" role="tablist" aria-label="Product screenshots">{screens.map((screen, index) => <button type="button" role="tab" id={`tour-tab-${screen.id}`} aria-controls={`tour-panel-${screen.id}`} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1} disabled>{screen.label}</button>)}</div>
   {screens.map((screen, index) => <div role="tabpanel" class="tour-panel" id={`tour-panel-${screen.id}`} aria-labelledby={`tour-tab-${screen.id}`} tabindex="0" hidden={index !== 0}>
     <div class="tour-panel-copy"><h3>{screen.title}</h3><p>{screen.description}</p></div>
-    <ScreenshotPreview label={screen.label} image={screen.image} dark={darkCaptures[`../assets/demo/${darkNames[screen.id]}-dark.jpg`]} alt={screen.alt} admin={['admin', 'live-room', 'activations'].includes(screen.id)} />
+    <ScreenshotPreview label={screen.label} image={screen.image} dark={darkCaptures[`../assets/demo/${darkNames[screen.id]}-dark.jpg`] || adminDarkCaptures[`../assets/admin/${adminDarkNames[screen.id]}-dark.jpg`]} alt={screen.alt} admin={['admin', 'live-room', 'activations'].includes(screen.id)} />
     {['admin', 'live-room', 'activations'].includes(screen.id) && <p class="admin-guide-link"><a class="text-link" href="/docs/administration/">See the illustrated admin guide <Icon name="arrow" size={17} /></a></p>}
   </div>)}
 </section>
