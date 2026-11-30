@@ -307,7 +307,7 @@ test.beforeEach(async ({ page, baseURL }) => {
 
 test('product, features, and docs fit desktop and mobile widths', async ({ page }) => {
   test.setTimeout(90000);
-  const routes = ['/', '/features/', '/compare/', '/docs/', '/privacy/', '/this-page-does-not-exist/', ...guides.map(({ id }) => `/docs/${id}/`)];
+  const routes = ['/', '/features/', '/compare/', '/docs/', '/privacy/', '/env-generator/', '/this-page-does-not-exist/', ...guides.map(({ id }) => `/docs/${id}/`)];
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   for (const width of [320, 390, 768, 1440]) {
@@ -402,7 +402,7 @@ test('section rails and card grids share single aligned borders at responsive br
 
 test('public pages expose consistent crawl controls, metadata, and sitemap coverage', async ({ request }) => {
   const origin = 'https://roost.msrbuilds.com';
-  const routes = ['/', '/features/', '/docs/', '/compare/', '/privacy/', ...guides.map(({ id }) => `/docs/${id}/`)];
+  const routes = ['/', '/features/', '/docs/', '/compare/', '/privacy/', '/env-generator/', ...guides.map(({ id }) => `/docs/${id}/`)];
   const robots = await request.get('/robots.txt');
   expect(robots.ok()).toBe(true);
   expect(await robots.text()).toContain(`Sitemap: ${origin}/sitemap-index.xml`);

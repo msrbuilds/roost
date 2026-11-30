@@ -9,14 +9,14 @@ import '../styles/technology.css';
 import '../styles/feature-tour.css';
 import '../styles/intro-video.css';
 import '../styles/intersections.css';
-interface Props { title?: string; description?: string; noindex?: boolean; docs?: boolean; }
-const { title = 'The open-source alternative to Skool & Circle', description = 'Roost is a free, open-source alternative to Skool and Circle. Self-host discussions, courses, messaging, and events with control over your code and data.', noindex = false, docs = false } = Astro.props;
+interface Props { title?: string; description?: string; noindex?: boolean; docs?: boolean; analytics?: boolean; }
+const { title = 'The open-source alternative to Skool & Circle', description = 'Roost is a free, open-source alternative to Skool and Circle. Self-host discussions, courses, messaging, and events with control over your code and data.', noindex = false, docs = false, analytics = true } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
   <head>
-    <script is:inline src="/analytics.js" async></script>
+    {analytics && <script is:inline src="/analytics.js" async></script>}
     <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · Roost</title><meta name="description" content={description} />
     <link rel="canonical" href={canonical} /><link rel="icon" href="/favicon.png" type="image/png" />

@@ -1,0 +1,37 @@
+.env-intro { padding-bottom: 38px; }
+.env-privacy { display: flex; align-items: flex-start; gap: 10px; color: var(--blue-dark); margin-top: 22px; max-width: 680px; font-size: 13px; line-height: 1.65; }
+.env-privacy svg { flex-shrink: 0; margin-top: 2px; }
+.env-workspace { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0; margin-bottom: 0; }
+.env-workspace form { min-width: 0; padding: 36px 36px 40px 0; border-right: 1px solid var(--line); position: relative; }
+.env-workspace form::before, .env-workspace form::after { content: ''; position: absolute; right: -5px; width: 9px; height: 9px; background: var(--intersection-square) center / 9px 9px no-repeat; pointer-events: none; z-index: 2; }
+.env-workspace form::before { top: -5px; }
+.env-workspace form::after { bottom: -5px; }
+.env-workspace fieldset { min-width: 0; margin: 0 0 28px; padding: 0; border: 0; }
+.env-workspace legend { margin-bottom: 18px; padding: 0; }
+.env-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.env-wide { grid-column: 1 / -1; }
+.env-workspace label { display: block; color: var(--ink); margin: 0 0 8px; font-size: 13px; font-weight: 600; }
+.env-workspace label > span:not(.env-check span) { font-weight: 400; }
+.env-workspace :is(input:not([type=checkbox]),select) { display: block; width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 2px; color: var(--ink); background: white; font: inherit; font-size: 14px; }
+.env-hint { color: var(--muted); font-size: 12px; line-height: 1.75; margin: 8px 0 0; }
+.env-hint a { color: var(--blue-dark); text-decoration: underline; }
+.env-option { border-top: 1px solid var(--line); padding-block: 20px; }
+.env-workspace .env-check { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-bottom: 0; cursor: pointer; }
+.env-check input { width: 19px; height: 19px; accent-color: var(--blue); flex-shrink: 0; }
+.env-workspace .env-option-fields { margin: 18px 0 0; }
+.env-generate { width: 100%; justify-content: center; }
+#env-error { border-left: 3px solid #b91c1c; background: #fef2f2; color: #991b1b; font-size: 14px; padding: 12px; line-height: 1.65; }
+.env-sidebar { align-self: start; min-width: 0; padding: 36px 0 40px 36px; }
+.env-sidebar h2 { font-size: clamp(26px,3vw,36px); line-height: 1.2; margin-block: 16px; }
+.env-sidebar > p { color: var(--muted); font-size: 14px; line-height: 1.85; }
+#env-result { border-block: 1px solid var(--line); margin-block: 24px; padding-block: 20px; }
+#env-status { font-size: 14px; line-height: 1.7; margin: 0 0 14px; color: var(--blue-dark); }
+.env-output-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.env-output-actions .button { padding: 10px 16px; min-height: 44px; font-size: 13px; }
+.env-preview { margin-top: 16px; }
+.env-preview summary { min-height: 44px; padding-block: 10px; cursor: pointer; font-size: 13px; color: var(--muted); }
+.env-preview textarea { resize: vertical; display: block; width: 100%; max-width: 100%; min-height: 180px; border: 1px solid var(--line); padding: 12px; background: #f5f7fb; color: var(--ink); font: 12px/1.7 Consolas,monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
+.env-next-steps { padding-left: 20px; color: var(--muted); font-size: 13px; line-height: 1.8; margin-block: 24px; }
+.env-next-steps li { margin-bottom: 8px; }
+@media(max-width:900px) { .env-workspace { grid-template-columns: minmax(0,1fr); } .env-workspace form { border-right: 0; border-bottom: 1px solid var(--line); padding: 28px 0; } .env-workspace form::before, .env-workspace form::after { content: none; } .env-sidebar { padding: 28px 0 36px; } }
+@media(max-width:600px) { .env-fields { grid-template-columns: minmax(0,1fr); gap: 16px; } .env-intro h1 { font-size: 38px; } }

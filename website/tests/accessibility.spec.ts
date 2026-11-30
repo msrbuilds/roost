@@ -17,7 +17,7 @@ for (const width of [412, 1440]) {
     test.setTimeout(180000);
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    for (const route of ['/', '/features/', '/docs/', '/compare/', ...guides.map(({ id }) => `/docs/${id}/`)]) {
+    for (const route of ['/', '/features/', '/docs/', '/compare/', '/env-generator/', ...guides.map(({ id }) => `/docs/${id}/`)]) {
       await test.step(route, async () => {
         await page.goto(route);
         await expect(page.getByRole('button', { name: /^Search documentation/ })).toBeEnabled();

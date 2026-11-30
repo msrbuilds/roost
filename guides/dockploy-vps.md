@@ -10,15 +10,19 @@ For failures and recovery, see [Dokploy VPS Troubleshooting](./dockploy-vps-trou
 
 Open the **Env Generator** to create all required secrets and keys in your browser:
 
-**[https://roost-env-generator.vercel.app](https://roost-env-generator.vercel.app)** (or open `dokploy-template/env-generator.html` locally)
+**[Open the Roost environment generator](https://roost.msrbuilds.com/env-generator/)**
+
+Choose your domain and optional services, then use **Copy .env** or **Download .env**. The tool runs locally in your browser and has no analytics or browser storage. Keep the generated file private and out of version control. For an existing installation, preserve its keys when updating settings.
 
 The generator creates:
-- **POSTGRES_PASSWORD**, **JWT_SECRET**, **SECRET_KEY_BASE** — random secrets
+- **POSTGRES_PASSWORD**, **JWT_SECRET**, **SECRET_KEY_BASE**, **BACKUP_SECRET_TOKEN** — random secrets
 - **ANON_KEY**, **SERVICE_ROLE_KEY** — Supabase JWTs signed with your JWT_SECRET
 - **MINIO_ROOT_PASSWORD** — MinIO storage credential
 - Optional: SMTP, Stripe configuration
 
 Copy the full output.
+
+MinIO credentials are included even when uploads use Amazon S3, because the full stack still starts its bundled storage services. The default backup bucket is private but remains on the same host; configure a separate offsite destination before relying on backups for production.
 
 ### Manual Generation (Alternative)
 
